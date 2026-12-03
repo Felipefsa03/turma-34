@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Lumiar — Cadastro</title>
+</head>
+<body>
+    <h1>Cadastro de hóspede</h1>
+
+    <form action="cadastro.php" method="post">
+        <p>
+            <label for="nome">Nome completo:</label><br>
+            <input type="text" id="nome" name="nome" required>
+        </p>
+        <p>
+            <label for="email">E-mail:</label><br>
+            <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+            <label for="senha">Senha (pelo menos 6 caracteres):</label><br>
+            <input type="password" id="senha" name="senha" minlength="6" required>
+        </p>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p><a href="index.html">Voltar ao início</a></p>
+</body>
+</html>
