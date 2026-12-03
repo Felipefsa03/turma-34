@@ -1,8 +1,8 @@
 # Programação de Sistemas — Turma 34
 
 Repositório de apoio da turma 34 da disciplina **Programação de Sistemas**.
-Contém os slides (PDF) de cada aula, os exemplos de código em **PHP** e **SQL**, os **recaps**
-de conteúdo das aulas realizadas e os **desafios** de encerramento dos módulos.
+Contém os slides (PDF e PPTX) de cada aula, os exemplos de código em **PHP**, **SQL** e **HTML**,
+os **recaps** de conteúdo das aulas realizadas e os **desafios** de encerramento dos módulos.
 
 > **Disciplina:** Programação de Sistemas
 > **Docente responsável:** Thiago Bastos Cerqueira
@@ -36,7 +36,7 @@ Para seguir os exemplos, você vai precisar de:
 |---|---|---|
 | **Git** | Clonar o repositório e versionar seu código | <https://git-scm.com/downloads> |
 | **PHP 8.0+** | Interpretador que executa os scripts | <https://www.php.net/downloads.php> |
-| **MySQL 8+** (ou XAMPP) | Executar os scripts `.sql` do Módulo 4 | <https://dev.mysql.com/downloads/> |
+| **MySQL 8+** (ou XAMPP) | Executar os scripts `.sql` do Módulo 4 e os exemplos de PDO do Módulo 5 | <https://dev.mysql.com/downloads/> |
 | **VS Code** | Editor de código (recomendado) + extensão **PHP Intelephense** | <https://code.visualstudio.com> |
 
 Verificando se o PHP está instalado:
@@ -104,6 +104,21 @@ Cada aula de SQL tem seu script: [`Aula13/index.sql`](Aula13/index.sql) (DDL + C
 
 > 💡 Antes de executar um script que usa `DROP`, leia os comentários: ele recria as tabelas
 > didáticas. Em caso de dúvida, use um banco separado.
+
+**Formulários HTML + PHP (Aulas 18 e 19):**
+
+Esses exemplos usam formulários e a superglobal `$_POST`, então **precisam** do servidor local —
+pelo terminal, `$_POST` chega sempre vazio. Inicie o servidor na **raiz do repositório** (o
+formulário da Aula 18 aponta para `../Aula18/index.php`) e acesse:
+
+```bash
+php -S localhost:8000
+```
+
+| URL | O que você encontra |
+|---|---|
+| <http://localhost:8000/Aula18/index.html> | formulário de nome, e-mail e idade; a resposta é montada pelo `index.php` |
+| <http://localhost:8000/Aula19/login/index.html> | mini sistema de cadastro e login (hash de senha + sessão) |
 
 ### 5. Contribuir com o repositório
 
@@ -188,33 +203,52 @@ turma-34/
 ├── Aula15/                   # SQL: modelagem e consolidação (4.3–4.6)
 │   ├── Bancos_de_Dados_Relacionais_SQL_Luis_Felipe.pdf
 │   └── recap-aula-15.md      # MER, PK/FK, CRUD, JOIN e agregações
-└── Aula16/                   # SQL avançado + projeto final (4.7–4.9)
-    ├── SQL_Apresentacao_Completa_Modulos_4_3_a_4_9.pdf
-    ├── index.sql             # subqueries, EXISTS, EXPLAIN, cenários e escola_sql
-    ├── recap-aula-16.md
-    └── Desafio.md            # Desafio de encerramento do Módulo 4
+├── Aula16/                   # SQL avançado + projeto final (4.7–4.9)
+│   ├── SQL_Apresentacao_Completa_Modulos_4_3_a_4_9.pdf
+│   ├── index.sql             # subqueries, EXISTS, EXPLAIN, cenários e escola_sql
+│   ├── recap-aula-16.md
+│   └── Desafio.md            # Desafio de encerramento do Módulo 4
+├── Aula17/                   # Módulo 5 — Desenvolvimento Web com PHP (abertura)
+│   └── Desenvolvimento_Web_com_PHP (1).pptx   # deck do Módulo 5 (38 slides)
+├── Aula18/                   # Formulário HTML + PHP: primeiro $_POST
+│   ├── Desenvolvimento_Web_com_PHP (1).pptx
+│   ├── index.html            # formulário de nome, e-mail e idade
+│   └── index.php             # recebe o POST e monta a resposta
+└── Aula19/                   # Cadastro e login: hash de senha + sessão
+    ├── Desenvolvimento_Web_com_PHP (1).pptx
+    └── login/                # mini sistema de cadastro e login
+        ├── index.html        # página inicial: cadastre-se ou faça login
+        ├── cadastro.html     # formulário de cadastro
+        ├── cadastro.php      # validação simples + password_hash()
+        ├── login.html        # formulário de login
+        ├── login.php         # password_verify() + session_start()
+        ├── dtb.php           # "banco" provisório: array $users com hashes
+        └── index.php         # variação do cadastro, redireciona para login.php
 ```
 
 A organização segue o padrão **`Aula<n>/`**, e dentro de cada pasta:
 
 - 📄 **Arquivos `.pdf`** — os slides apresentados em aula (material de apoio)
+- 📊 **Arquivos `.pptx`** — slides editáveis, usados a partir do Módulo 5 (Aula 17 em diante)
 - 📝 **`recap-aula-<n>.md`** — o resumo do conteúdo, com links para aprofundar
 - 💻 **`index.php`** — exemplos executáveis em PHP escritos durante a aula
+- 🌐 **Arquivos `.html`** — formulários e páginas que enviam dados para o PHP
 - 🗄️ **`index.sql`** — scripts executáveis em um cliente MySQL
 - 🏆 **`Desafio.md` / `desafio.md`** — desafios de fixação e de encerramento de módulo
 
 ---
 
-## 📄 Sobre os Arquivos PDF
+## 📄 Sobre os Slides (PDF e PPTX)
 
-Os PDFs são os **slides originais de cada aula**. Eles servem como material de consulta
-rápida — são o complemento visual do que está escrito nos recaps.
+Os PDFs e PPTXs são os **slides originais de cada aula**. Eles servem como material de
+consulta rápida — são o complemento visual do que está escrito nos recaps.
 
-**Importante:** os PDFs são **somente leitura**. Nas aulas com recap, o conteúdo também está
+**Importante:** os PDFs são **somente leitura**; a partir do Módulo 5 os slides também são
+entregues em `.pptx`, que é um formato editável. Nas aulas com recap, o conteúdo também está
 nos arquivos Markdown (`recap-aula-*.md`), editáveis e fáceis de ler no GitHub e no celular;
-quando há código, ele está nos arquivos `.php`/`.sql`.
+quando há código, ele está nos arquivos `.php`/`.sql`/`.html`.
 
-| PDF | Aula | Assunto |
+| Slide | Aula | Assunto |
 |---|---|---|
 | `Introdução à Programação, Git e PHP.pdf` | 01 | Programação, sistemas, lógica, fluxogramas e Git |
 | `Apresentação COUDE - Luis Felipe.pdf` | 01 | Contextualização do curso e da turma |
@@ -231,10 +265,14 @@ quando há código, ele está nos arquivos `.php`/`.sql`.
 | `Bancos_de_Dados_Relacionais_SQL_Luis_Felipe.pdf` (Aula 14) | 14 | JOINs, agregações, `GROUP BY` e `HAVING` |
 | `Bancos_de_Dados_Relacionais_SQL_Luis_Felipe.pdf` (Aula 15) | 15 | Modelagem (MER, PK/FK) e consolidação de 4.3–4.6 |
 | `SQL_Apresentacao_Completa_Modulos_4_3_a_4_9.pdf` | 16 | Subqueries, `EXISTS`, `EXPLAIN`, cenários e projeto final |
+| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 17) | 17 | **Abertura do Módulo 5** — protocolo HTTP: ciclo de requisição e resposta, verbos, status codes e headers |
+| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 18) | 18 | Formulário HTML com `method="post"`: primeiro `$_POST` e resposta gerada pelo PHP |
+| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 19) | 19 | Cadastro e login: `password_hash()`, `password_verify()`, sessões e redirecionamento |
 
 > 💡 O deck de 31 slides aparece nas Aulas 13, 14 e 15; na Aula 16 ele foi estendido para 50
-> slides com os módulos 4.7 a 4.9. Novos slides serão adicionados a cada encontro, sempre na
-> pasta da aula correspondente.
+> slides com os módulos 4.7 a 4.9. A partir da Aula 17 os slides são entregues em `.pptx`: o deck
+> **Desenvolvimento Web com PHP** (38 slides, módulos 5.1 a 5.7) é o mesmo nas Aulas 17, 18 e 19.
+> Novos slides serão adicionados a cada encontro, sempre na pasta da aula correspondente.
 
 ---
 
@@ -502,6 +540,9 @@ O versionamento com Git e GitHub é prática **contínua e obrigatória** em tod
 | 14 | 4 · Banco de Dados | JOINs (INNER/LEFT/RIGHT) e agregações (`COUNT`, `SUM`, `AVG`, `MIN/MAX`, `GROUP BY`, `HAVING`) | ✅ | [`recap-aula-14.md`](Aula14/recap-aula-14.md) | [`index.sql`](Aula14/index.sql) | [`desafio.md`](Aula14/desafio.md) |
 | 15 | 4 · Banco de Dados | Modelagem (MER, entidades, PK/FK) e consolidação de 4.3 a 4.6 | 🔁 | [`recap-aula-15.md`](Aula15/recap-aula-15.md) | [`index.sql`](Aula13/index.sql) | — |
 | 16 | 4 · Banco de Dados | Consultas avançadas (subqueries, `EXISTS`, `EXPLAIN`), cenários e projeto `escola_sql` | ✅ | [`recap-aula-16.md`](Aula16/recap-aula-16.md) | [`index.sql`](Aula16/index.sql) | **[`Desafio.md`](Aula16/Desafio.md)** |
+| 17 | 5 · Desenvolvimento Web | **Abertura do Módulo 5** — protocolo HTTP: ciclo de requisição e resposta, verbos, status codes e headers | ✅ | — | — | — |
+| 18 | 5 · Desenvolvimento Web | Ciclo requisição → resposta na prática: formulário HTML (`method="post"`), leitura com `$_POST` e validação de maioridade | ✅ | — | [`index.php`](Aula18/index.php) · [`index.html`](Aula18/index.html) | — |
+| 19 | 5 · Desenvolvimento Web | Cadastro e login: `include`, `password_hash()`/`password_verify()`, sessões (`session_start()`, `$_SESSION`) e redirecionamento com `header()` | ✅ | — | [`login/`](Aula19/login) | — |
 
 > 🔁 = aula de **prática/revisão**: reaproveita slides de tópicos anteriores. ✅ = slides disponíveis
 > na pasta da aula. O desafio extra da Aula 06 é o ["Cine PHP"](Aula6/Desafio.md). A **aula extra**
@@ -523,6 +564,10 @@ O versionamento com Git e GitHub é prática **contínua e obrigatória** em tod
 > O desafio do Módulo 4 (Aula 16) é a **entrega final do bloco de SQL**: do MER à otimização com
 > `EXPLAIN`, passando por CRUD seguro, JOINs, agregações, subqueries e um projeto documentado.
 
+> O deck do Módulo 5 (Aulas 17 a 19) já traz, no slide 36, o **projeto prático do módulo** — um
+> sistema de alunos com cadastro e listagem via PDO, login/logout com sessões e proteção contra
+> CSRF. Ainda não há arquivo `Desafio.md` para ele no repositório.
+
 ---
 
 ## 🔗 Referências Oficiais
@@ -531,6 +576,8 @@ Documentação de referência para aprofundar os temas de cada aula:
 
 - **PHP** — <https://www.php.net/manual/pt_BR/>
 - **MySQL** — <https://dev.mysql.com/doc/>
+- **HTTP (MDN)** — <https://developer.mozilla.org/pt-BR/docs/Web/HTTP>
+- **OWASP Cheat Sheet Series** — <https://cheatsheetseries.owasp.org/>
 - **JavaScript (MDN)** — <https://developer.mozilla.org/pt-BR/docs/Web/JavaScript>
 - **Laravel** — <https://laravel.com/docs>
 - **Git** — <https://git-scm.com/doc>
