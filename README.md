@@ -209,13 +209,16 @@ turma-34/
 │   ├── recap-aula-16.md
 │   └── Desafio.md            # Desafio de encerramento do Módulo 4
 ├── Aula17/                   # Módulo 5 — Desenvolvimento Web com PHP (abertura)
-│   └── Desenvolvimento_Web_com_PHP (1).pptx   # deck do Módulo 5 (38 slides)
-├── Aula18/                   # Formulário HTML + PHP: primeiro $_POST
+│   ├── Desenvolvimento_Web_com_PHP (1).pptx   # deck do Módulo 5 (38 slides)
+│   └── recap-aula-17.md      # HTTP e arquitetura em camadas (5.1–5.2)
+├── Aula18/                   # Dados da requisição, PDO e SQL Injection
 │   ├── Desenvolvimento_Web_com_PHP (1).pptx
 │   ├── index.html            # formulário de nome, e-mail e idade
-│   └── index.php             # recebe o POST e monta a resposta
-└── Aula19/                   # Cadastro e login: hash de senha + sessão
+│   ├── index.php             # recebe o POST e monta a resposta
+│   └── recap-aula-18.md      # superglobais, PDO e SQL Injection (5.3–5.4)
+└── Aula19/                   # Cookies, sessões e segurança + cadastro e login
     ├── Desenvolvimento_Web_com_PHP (1).pptx
+    ├── recap-aula-19.md      # cookies, sessões e segurança (5.5–5.7)
     └── login/                # mini sistema de cadastro e login
         ├── index.html        # página inicial: cadastre-se ou faça login
         ├── cadastro.html     # formulário de cadastro
@@ -265,9 +268,9 @@ quando há código, ele está nos arquivos `.php`/`.sql`/`.html`.
 | `Bancos_de_Dados_Relacionais_SQL_Luis_Felipe.pdf` (Aula 14) | 14 | JOINs, agregações, `GROUP BY` e `HAVING` |
 | `Bancos_de_Dados_Relacionais_SQL_Luis_Felipe.pdf` (Aula 15) | 15 | Modelagem (MER, PK/FK) e consolidação de 4.3–4.6 |
 | `SQL_Apresentacao_Completa_Modulos_4_3_a_4_9.pdf` | 16 | Subqueries, `EXISTS`, `EXPLAIN`, cenários e projeto final |
-| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 17) | 17 | **Abertura do Módulo 5** — protocolo HTTP: ciclo de requisição e resposta, verbos, status codes e headers |
-| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 18) | 18 | Formulário HTML com `method="post"`: primeiro `$_POST` e resposta gerada pelo PHP |
-| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 19) | 19 | Cadastro e login: `password_hash()`, `password_verify()`, sessões e redirecionamento |
+| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 17) | 17 | **Abertura do Módulo 5** — protocolo HTTP (ciclo de requisição e resposta, verbos, status codes, headers) e arquitetura back-end ↔ banco |
+| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 18) | 18 | Dados da requisição (`$_GET`, `$_POST`, `$_SERVER`), PDO (conexão, prepared statements, resultados, erros) e SQL Injection |
+| `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 19) | 19 | Cookies, sessões, autenticação e segurança (hash de senhas, HTTPS, CSRF) + projeto do módulo |
 
 > 💡 O deck de 31 slides aparece nas Aulas 13, 14 e 15; na Aula 16 ele foi estendido para 50
 > slides com os módulos 4.7 a 4.9. A partir da Aula 17 os slides são entregues em `.pptx`: o deck
@@ -540,9 +543,9 @@ O versionamento com Git e GitHub é prática **contínua e obrigatória** em tod
 | 14 | 4 · Banco de Dados | JOINs (INNER/LEFT/RIGHT) e agregações (`COUNT`, `SUM`, `AVG`, `MIN/MAX`, `GROUP BY`, `HAVING`) | ✅ | [`recap-aula-14.md`](Aula14/recap-aula-14.md) | [`index.sql`](Aula14/index.sql) | [`desafio.md`](Aula14/desafio.md) |
 | 15 | 4 · Banco de Dados | Modelagem (MER, entidades, PK/FK) e consolidação de 4.3 a 4.6 | 🔁 | [`recap-aula-15.md`](Aula15/recap-aula-15.md) | [`index.sql`](Aula13/index.sql) | — |
 | 16 | 4 · Banco de Dados | Consultas avançadas (subqueries, `EXISTS`, `EXPLAIN`), cenários e projeto `escola_sql` | ✅ | [`recap-aula-16.md`](Aula16/recap-aula-16.md) | [`index.sql`](Aula16/index.sql) | **[`Desafio.md`](Aula16/Desafio.md)** |
-| 17 | 5 · Desenvolvimento Web | **Abertura do Módulo 5** — protocolo HTTP: ciclo de requisição e resposta, verbos, status codes e headers | ✅ | — | — | — |
-| 18 | 5 · Desenvolvimento Web | Ciclo requisição → resposta na prática: formulário HTML (`method="post"`), leitura com `$_POST` e validação de maioridade | ✅ | — | [`index.php`](Aula18/index.php) · [`index.html`](Aula18/index.html) | — |
-| 19 | 5 · Desenvolvimento Web | Cadastro e login: `include`, `password_hash()`/`password_verify()`, sessões (`session_start()`, `$_SESSION`) e redirecionamento com `header()` | ✅ | — | [`login/`](Aula19/login) | — |
+| 17 | 5 · Desenvolvimento Web | **Abertura do Módulo 5** — protocolo HTTP (ciclo de requisição e resposta, verbos, status codes, headers) e arquitetura back-end ↔ banco de dados | ✅ | [`recap-aula-17.md`](Aula17/recap-aula-17.md) | — | — |
+| 18 | 5 · Desenvolvimento Web | Dados da requisição (`$_GET`, `$_POST`, `$_SERVER`), PDO (conexão segura, prepared statements, resultados e erros) e SQL Injection — prática: formulário HTML + `$_POST` | ✅ | [`recap-aula-18.md`](Aula18/recap-aula-18.md) | [`index.php`](Aula18/index.php) · [`index.html`](Aula18/index.html) | — |
+| 19 | 5 · Desenvolvimento Web | Cookies, sessões (`session_start()`, `$_SESSION`), autenticação e segurança (hash de senhas, HTTPS, CSRF) — prática: mini sistema de cadastro e login | ✅ | [`recap-aula-19.md`](Aula19/recap-aula-19.md) | [`login/`](Aula19/login) | — |
 
 > 🔁 = aula de **prática/revisão**: reaproveita slides de tópicos anteriores. ✅ = slides disponíveis
 > na pasta da aula. O desafio extra da Aula 06 é o ["Cine PHP"](Aula6/Desafio.md). A **aula extra**
