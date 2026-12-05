@@ -119,6 +119,12 @@ php -S localhost:8000
 |---|---|
 | <http://localhost:8000/Aula18/index.html> | formulário de nome, e-mail e idade; a resposta é montada pelo `index.php` |
 | <http://localhost:8000/Aula19/login/index.html> | mini sistema de cadastro e login (hash de senha + sessão) |
+| <http://localhost:8000/Aula19/hotel/index.html> | atividade: cadastro e login de hóspede, com reservas |
+| <http://localhost:8000/Aula19/padaria/index.html> | atividade: cadastro e login de cliente, com pedido |
+
+> 💡 Nas atividades `hotel/` e `padaria/`, os cadastros ficam no arquivo `usuarios.php` da própria
+> pasta (criado automaticamente e ignorado pelo Git). Para testar sem se cadastrar, use o usuário
+> indicado na página de login de cada uma.
 
 ### 5. Contribuir com o repositório
 
@@ -219,14 +225,26 @@ turma-34/
 └── Aula19/                   # Cookies, sessões e segurança + cadastro e login
     ├── Desenvolvimento_Web_com_PHP (1).pptx
     ├── recap-aula-19.md      # cookies, sessões e segurança (5.5–5.7)
-    └── login/                # mini sistema de cadastro e login
-        ├── index.html        # página inicial: cadastre-se ou faça login
-        ├── cadastro.html     # formulário de cadastro
-        ├── cadastro.php      # validação simples + password_hash()
-        ├── login.html        # formulário de login
-        ├── login.php         # password_verify() + session_start()
-        ├── dtb.php           # "banco" provisório: array $users com hashes
-        └── index.php         # variação do cadastro, redireciona para login.php
+    ├── login/                # mini sistema de cadastro e login
+    │   ├── index.html        # página inicial: cadastre-se ou faça login
+    │   ├── cadastro.html     # formulário de cadastro
+    │   ├── cadastro.php      # validação simples + password_hash()
+    │   ├── login.html        # formulário de login
+    │   ├── login.php         # password_verify() + session_start()
+    │   ├── dtb.php           # "banco" provisório: array $users com hashes
+    │   └── index.php         # variação do cadastro, redireciona para login.php
+    ├── hotel/                # atividade: login do hóspede + reservas na sessão
+    │   ├── index.html        # página inicial
+    │   ├── cadastro.html     # formulário de cadastro
+    │   ├── cadastro.php      # valida, aplica password_hash() e salva
+    │   ├── login.html        # formulário de login
+    │   ├── login.php         # password_verify() + session_regenerate_id()
+    │   ├── area.php          # página restrita: reservas do hóspede
+    │   ├── logout.php        # encerra a sessão
+    │   ├── comum.php         # sessão segura + funções de apoio
+    │   └── dtb.php           # usuários salvos em usuarios.php (gerado pelo cadastro)
+    └── padaria/              # atividade: login do cliente + pedido na sessão
+        └── ...               # mesmos arquivos do hotel/; area.php monta o pedido
 ```
 
 A organização segue o padrão **`Aula<n>/`**, e dentro de cada pasta:
@@ -545,7 +563,7 @@ O versionamento com Git e GitHub é prática **contínua e obrigatória** em tod
 | 16 | 4 · Banco de Dados | Consultas avançadas (subqueries, `EXISTS`, `EXPLAIN`), cenários e projeto `escola_sql` | ✅ | [`recap-aula-16.md`](Aula16/recap-aula-16.md) | [`index.sql`](Aula16/index.sql) | **[`Desafio.md`](Aula16/Desafio.md)** |
 | 17 | 5 · Desenvolvimento Web | **Abertura do Módulo 5** — protocolo HTTP (ciclo de requisição e resposta, verbos, status codes, headers) e arquitetura back-end ↔ banco de dados | ✅ | [`recap-aula-17.md`](Aula17/recap-aula-17.md) | — | — |
 | 18 | 5 · Desenvolvimento Web | Dados da requisição (`$_GET`, `$_POST`, `$_SERVER`), PDO (conexão segura, prepared statements, resultados e erros) e SQL Injection — prática: formulário HTML + `$_POST` | ✅ | [`recap-aula-18.md`](Aula18/recap-aula-18.md) | [`index.php`](Aula18/index.php) · [`index.html`](Aula18/index.html) | — |
-| 19 | 5 · Desenvolvimento Web | Cookies, sessões (`session_start()`, `$_SESSION`), autenticação e segurança (hash de senhas, HTTPS, CSRF) — prática: mini sistema de cadastro e login | ✅ | [`recap-aula-19.md`](Aula19/recap-aula-19.md) | [`login/`](Aula19/login) | — |
+| 19 | 5 · Desenvolvimento Web | Cookies, sessões (`session_start()`, `$_SESSION`), autenticação e segurança (hash de senhas, HTTPS, CSRF) — prática: mini sistema de cadastro e login | ✅ | [`recap-aula-19.md`](Aula19/recap-aula-19.md) | [`login/`](Aula19/login) · [`hotel/`](Aula19/hotel) · [`padaria/`](Aula19/padaria) | — |
 
 > 🔁 = aula de **prática/revisão**: reaproveita slides de tópicos anteriores. ✅ = slides disponíveis
 > na pasta da aula. O desafio extra da Aula 06 é o ["Cine PHP"](Aula6/Desafio.md). A **aula extra**

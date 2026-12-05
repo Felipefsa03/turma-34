@@ -451,6 +451,12 @@ Revise estes pontos:
 5. **`var_dump($users)`.** Ele existe para **depurar** (revisão de debugging da Aula 08) e mostra os
    hashes de todos os usuários. Remova antes de publicar.
 
+> [!TIP]
+> Duas atividades derivam desta prática: [`../hotel/`](../hotel/) e [`../padaria/`](../padaria/).
+> Elas repetem o fluxo de cadastro e login com os ajustes acima já aplicados, têm uma página
+> restrita (`area.php`) com dados guardados na sessão e salvam os usuários em um arquivo
+> `usuarios.php` criado pelo próprio cadastro.
+
 ---
 
 ## 🧠 Teste seu conhecimento
