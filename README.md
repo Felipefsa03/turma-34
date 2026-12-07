@@ -120,11 +120,24 @@ php -S localhost:8000
 | <http://localhost:8000/Aula18/index.html> | formulário de nome, e-mail e idade; a resposta é montada pelo `index.php` |
 | <http://localhost:8000/Aula19/login/index.html> | mini sistema de cadastro e login (hash de senha + sessão) |
 | <http://localhost:8000/Aula19/hotel/index.html> | atividade: cadastro e login de hóspede, com reservas |
-| <http://localhost:8000/Aula19/padaria/index.html> | atividade: cadastro e login de cliente, com pedido |
 
-> 💡 Nas atividades `hotel/` e `padaria/`, os cadastros ficam no arquivo `usuarios.php` da própria
-> pasta (criado automaticamente e ignorado pelo Git). Para testar sem se cadastrar, use o usuário
-> indicado na página de login de cada uma.
+> 💡 Em `hotel/` e `padaria/`, os cadastros ficam no arquivo `usuarios.php` da própria pasta
+> (criado automaticamente e ignorado pelo Git); para testar sem se cadastrar, use o usuário de
+> teste indicado na página de login. O `login/` da Aula 19 usa um array em `dtb.php`, com o usuário
+> `wagner` / `123456`.
+
+**PDO + MySQL (Aula 20):**
+
+O projeto `produtos` (CRUD + busca + edição + exclusão) usa **MySQL + `pdo_mysql`** com
+`conexao.php`. Crie `loja_pdo`.`produtos`, configure `DB_USER` / `DB_PASS`, e veja
+[`Aula20/recap-aula-20.md`](Aula20/recap-aula-20.md). Servidor na **raiz do repositório**
+(`php -S localhost:8000`) e acesse:
+
+| URL | O que você encontra |
+|---|---|
+| <http://localhost:8000/Aula20/padaria/index.html> | atividade: cadastro e login de cliente + pedido (não usa banco) |
+
+**Desafio da semana da Aula 20:** [`Aula20/Desafio.md`](Aula20/Desafio.md).
 
 ### 5. Contribuir com o repositório
 
@@ -222,29 +235,41 @@ turma-34/
 │   ├── index.html            # formulário de nome, e-mail e idade
 │   ├── index.php             # recebe o POST e monta a resposta
 │   └── recap-aula-18.md      # superglobais, PDO e SQL Injection (5.3–5.4)
-└── Aula19/                   # Cookies, sessões e segurança + cadastro e login
-    ├── Desenvolvimento_Web_com_PHP (1).pptx
-    ├── recap-aula-19.md      # cookies, sessões e segurança (5.5–5.7)
-    ├── login/                # mini sistema de cadastro e login
-    │   ├── index.html        # página inicial: cadastre-se ou faça login
-    │   ├── cadastro.html     # formulário de cadastro
-    │   ├── cadastro.php      # validação simples + password_hash()
-    │   ├── login.html        # formulário de login
-    │   ├── login.php         # password_verify() + session_start()
-    │   ├── dtb.php           # "banco" provisório: array $users com hashes
-    │   └── index.php         # variação do cadastro, redireciona para login.php
-    ├── hotel/                # atividade: login do hóspede + reservas na sessão
-    │   ├── index.html        # página inicial
-    │   ├── cadastro.html     # formulário de cadastro
-    │   ├── cadastro.php      # valida, aplica password_hash() e salva
-    │   ├── login.html        # formulário de login
-    │   ├── login.php         # password_verify() + session_regenerate_id()
-    │   ├── area.php          # página restrita: reservas do hóspede
-    │   ├── logout.php        # encerra a sessão
-    │   ├── comum.php         # sessão segura + funções de apoio
-    │   └── dtb.php           # usuários salvos em usuarios.php (gerado pelo cadastro)
-    └── padaria/              # atividade: login do cliente + pedido na sessão
-        └── ...               # mesmos arquivos do hotel/; area.php monta o pedido
+├── Aula19/                   # Cookies, sessões e segurança + cadastro e login
+│   ├── Desenvolvimento_Web_com_PHP (1).pptx
+│   ├── recap-aula-19.md      # cookies, sessões e segurança (5.5–5.7)
+│   ├── login/                # mini sistema de cadastro e login
+│   │   ├── index.html        # página inicial: cadastre-se ou faça login
+│   │   ├── cadastro.html     # formulário de cadastro
+│   │   ├── cadastro.php      # validação simples + password_hash()
+│   │   ├── login.html        # formulário de login
+│   │   ├── login.php         # password_verify() + session_start()
+│   │   ├── dtb.php           # "banco" provisório: array $users com hashes
+│   │   └── index.php         # variação do cadastro, redireciona para login.php
+│   └── hotel/                # atividade: login do hóspede + reservas na sessão
+│       ├── index.html        # página inicial
+│       ├── cadastro.html     # formulário de cadastro
+│       ├── cadastro.php      # valida, aplica password_hash() e salva
+│       ├── login.html        # formulário de login
+│       ├── login.php         # password_verify() + session_regenerate_id()
+│       ├── area.php          # página restrita: reservas do hóspede
+│       ├── logout.php        # encerra a sessão
+│       ├── comum.php         # sessão segura + funções de apoio
+│       └── dtb.php           # usuários salvos em usuarios.php (gerado pelo cadastro)
+└── Aula20/                   # PDO: conexão, prepared statements e CRUD + desafio
+    ├── PHP_PDO_20_slides.pptx   # slides da aula (20 slides): PDO + CRUD
+    ├── recap-aula-20.md      # PDO: conexão segura, prepared statements, CRUD, projeto web + links
+    ├── Desafio.md            # desafio da semana: projeto `produtos` com PDO + MySQL
+    └── padaria/              # atividade: login + pedido em sessão (não usa banco)
+        ├── index.html        # página inicial
+        ├── cadastro.html     # formulário de cadastro
+        ├── cadastro.php      # validação + password_hash() + salva em usuarios.php
+        ├── login.html        # formulário de login
+        ├── login.php         # password_verify() + session_regenerate_id()
+        ├── area.php          # página restrita: pedido no cardápio
+        ├── logout.php        # encerra a sessão
+        ├── comum.php         # sessão segura + funções de apoio
+        └── dtb.php           # "banco" provisório: usuários em usuarios.php (gerado pelo cadastro)
 ```
 
 A organização segue o padrão **`Aula<n>/`**, e dentro de cada pasta:
@@ -289,10 +314,12 @@ quando há código, ele está nos arquivos `.php`/`.sql`/`.html`.
 | `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 17) | 17 | **Abertura do Módulo 5** — protocolo HTTP (ciclo de requisição e resposta, verbos, status codes, headers) e arquitetura back-end ↔ banco |
 | `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 18) | 18 | Dados da requisição (`$_GET`, `$_POST`, `$_SERVER`), PDO (conexão, prepared statements, resultados, erros) e SQL Injection |
 | `Desenvolvimento_Web_com_PHP (1).pptx` (Aula 19) | 19 | Cookies, sessões, autenticação e segurança (hash de senhas, HTTPS, CSRF) + projeto do módulo |
+| `PHP_PDO_20_slides.pptx` | 20 | **PDO + CRUD** — conexão segura, prepared statements, `SELECT`/`INSERT`/`UPDATE`/`DELETE`, projeto web `produtos`, exercícios |
 
 > 💡 O deck de 31 slides aparece nas Aulas 13, 14 e 15; na Aula 16 ele foi estendido para 50
 > slides com os módulos 4.7 a 4.9. A partir da Aula 17 os slides são entregues em `.pptx`: o deck
 > **Desenvolvimento Web com PHP** (38 slides, módulos 5.1 a 5.7) é o mesmo nas Aulas 17, 18 e 19.
+> Na Aula 20 os slides são **`PHP_PDO_20_slides.pptx`** (20 slides): **PDO + CRUD** no `produtos`.
 > Novos slides serão adicionados a cada encontro, sempre na pasta da aula correspondente.
 
 ---
@@ -563,7 +590,8 @@ O versionamento com Git e GitHub é prática **contínua e obrigatória** em tod
 | 16 | 4 · Banco de Dados | Consultas avançadas (subqueries, `EXISTS`, `EXPLAIN`), cenários e projeto `escola_sql` | ✅ | [`recap-aula-16.md`](Aula16/recap-aula-16.md) | [`index.sql`](Aula16/index.sql) | **[`Desafio.md`](Aula16/Desafio.md)** |
 | 17 | 5 · Desenvolvimento Web | **Abertura do Módulo 5** — protocolo HTTP (ciclo de requisição e resposta, verbos, status codes, headers) e arquitetura back-end ↔ banco de dados | ✅ | [`recap-aula-17.md`](Aula17/recap-aula-17.md) | — | — |
 | 18 | 5 · Desenvolvimento Web | Dados da requisição (`$_GET`, `$_POST`, `$_SERVER`), PDO (conexão segura, prepared statements, resultados e erros) e SQL Injection — prática: formulário HTML + `$_POST` | ✅ | [`recap-aula-18.md`](Aula18/recap-aula-18.md) | [`index.php`](Aula18/index.php) · [`index.html`](Aula18/index.html) | — |
-| 19 | 5 · Desenvolvimento Web | Cookies, sessões (`session_start()`, `$_SESSION`), autenticação e segurança (hash de senhas, HTTPS, CSRF) — prática: mini sistema de cadastro e login | ✅ | [`recap-aula-19.md`](Aula19/recap-aula-19.md) | [`login/`](Aula19/login) · [`hotel/`](Aula19/hotel) · [`padaria/`](Aula19/padaria) | — |
+| 19 | 5 · Desenvolvimento Web | Cookies, sessões (`session_start()`, `$_SESSION`), autenticação e segurança (hash de senhas, HTTPS, CSRF) — prática: mini sistema de cadastro e login | ✅ | [`recap-aula-19.md`](Aula19/recap-aula-19.md) | [`login/`](Aula19/login) · [`hotel/`](Aula19/hotel) | — |
+| 20 | 5 · Desenvolvimento Web | **PDO + CRUD** — conexão segura (DSN `utf8mb4`, `ERRMODE_EXCEPTION`, `FETCH_ASSOC`, `EMULATE_PREPARES`, `PDOException`), prepared statements e SQL Injection; `INSERT`/`SELECT`/`UPDATE`/`DELETE` no `produtos`; projeto web; atividade `padaria/` | ✅ | [`recap-aula-20.md`](Aula20/recap-aula-20.md) | [`padaria/`](Aula20/padaria) | [`Desafio.md`](Aula20/Desafio.md) |
 
 > 🔁 = aula de **prática/revisão**: reaproveita slides de tópicos anteriores. ✅ = slides disponíveis
 > na pasta da aula. O desafio extra da Aula 06 é o ["Cine PHP"](Aula6/Desafio.md). A **aula extra**
@@ -581,13 +609,14 @@ O versionamento com Git e GitHub é prática **contínua e obrigatória** em tod
 | [CRUD na Loja Byte](Aula13/desafio.md) | DDL, `INSERT`, `SELECT`, `UPDATE`, `DELETE` e transações | script `.sql` |
 | [CRUD → decisões](Aula14/desafio.md) | CRUD + JOINs + agregações | script `.sql` |
 | **[Módulo 4 — Biblioteca da Turma](Aula16/Desafio.md)** | **Tudo do Módulo 4 (4.1–4.9)** | projeto completo: MER, script `.sql`, relatórios e README |
+| [Desafio da semana — PDO `produtos`](Aula20/Desafio.md) | Aula 20: PDO, CRUD, `LIKE`, edição, exclusão, validação, autorização e CSRF | projeto web PHP + MySQL com `conexao.php`, `index`, `novo`/`salvar`, `editar`/`atualizar`, `excluir` |
 
 > O desafio do Módulo 4 (Aula 16) é a **entrega final do bloco de SQL**: do MER à otimização com
 > `EXPLAIN`, passando por CRUD seguro, JOINs, agregações, subqueries e um projeto documentado.
 
-> O deck do Módulo 5 (Aulas 17 a 19) já traz, no slide 36, o **projeto prático do módulo** — um
-> sistema de alunos com cadastro e listagem via PDO, login/logout com sessões e proteção contra
-> CSRF. Ainda não há arquivo `Desafio.md` para ele no repositório.
+> O deck do Módulo 5 traz, no slide 36, o **projeto prático do módulo** — um sistema de alunos com
+> cadastro e listagem via PDO, login/logout com sessões e proteção contra CSRF. O
+> **[desafio da semana da Aula 20](Aula20/Desafio.md)** cobre PDO + CRUD em `produtos`.
 
 ---
 

@@ -452,10 +452,10 @@ Revise estes pontos:
    hashes de todos os usuários. Remova antes de publicar.
 
 > [!TIP]
-> Duas atividades derivam desta prática: [`../hotel/`](../hotel/) e [`../padaria/`](../padaria/).
-> Elas repetem o fluxo de cadastro e login com os ajustes acima já aplicados, têm uma página
-> restrita (`area.php`) com dados guardados na sessão e salvam os usuários em um arquivo
-> `usuarios.php` criado pelo próprio cadastro.
+> Uma atividade derivada desta prática: [`hotel/`](hotel/) (cadastro + login + reservas).
+> Repete o fluxo com os ajustes acima já aplicados, tem uma página restrita (`area.php`) com dados
+> guardados na sessão e salva os usuários em `usuarios.php`. Outra atividade, na Aula 20, está em
+> [`../Aula20/padaria/`](../Aula20/padaria/).
 
 ---
 
