@@ -23,7 +23,7 @@ exemplo dos slides (`conexao.php`, `index.php`, `novo.php`, `salvar.php`, `edita
 
 ```sql
 -- schema.sql
-CREATE DATABASE loja_pdo
+CREATE DATABASE IF NOT EXISTS loja_pdo
     CHARACTER SET utf8mb4;
 
 USE loja_pdo;
