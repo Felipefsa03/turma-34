@@ -1,2 +1,2 @@
-# Cadastros feitos nos testes: não devem ir para o repositório
-usuarios.php
+# Credenciais locais e arquivos gerados: não devem ir para o repositório
+.env

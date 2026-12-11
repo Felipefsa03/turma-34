@@ -1,7 +1,7 @@
 <?php
-// cadastro.php — recebe o formulário, valida os dados e salva o novo cliente.
+// cadastro.php — recebe o formulário, valida os dados e salva o novo cliente no MySQL.
 include 'comum.php';
-include 'dtb.php';
+include 'dtb.php';   // inclui conexao.php e as funções de acesso ao banco
 
 $nome  = campoTexto('nome');
 $email = strtolower(campoTexto('email'));
@@ -20,9 +20,16 @@ if (strlen($senha) < 6) {
     $erros[] = 'A senha precisa ter pelo menos 6 caracteres.';
 }
 
-$clientes = buscarClientes($arquivoDeClientes, $clienteDeTeste);
-if (buscarClientePorEmail($clientes, $email) !== null) {
-    $erros[] = 'Este e-mail já está cadastrado.';
+// Só consulta o banco se os dados básicos já estão válidos.
+if ($erros === []) {
+    try {
+        if (buscarClientePorEmail($pdo, $email) !== null) {
+            $erros[] = 'Este e-mail já está cadastrado.';
+        }
+    } catch (PDOException $e) {
+        error_log('PDO ao consultar cliente: ' . $e->getMessage());
+        $erros[] = 'Não foi possível consultar o cadastro agora. Tente novamente mais tarde.';
+    }
 }
 
 // Sem erros: salva o cliente com a senha em hash e manda para o login
@@ -33,7 +40,7 @@ if ($erros === []) {
         'senha' => password_hash($senha, PASSWORD_DEFAULT),
     ];
 
-    if (salvarCliente($arquivoDeClientes, $clientes, $novoCliente)) {
+    if (salvarCliente($pdo, $novoCliente)) {
         redirecionar('login.html');
     }
 
@@ -49,16 +56,23 @@ http_response_code(400);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Padaria da Vila — Cadastro</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-    <h1>Cadastro não realizado</h1>
+<body class="pagina-simples">
+    <main class="cartao-simples">
+        <img class="detalhe" src="img/produto-bolo.jpg" alt="Fatia de bolo de fubá caseiro">
+        <p class="marca">Padaria da Vila</p>
+        <h1>Cadastro não realizado</h1>
 
-    <ul>
-        <?php foreach ($erros as $erro): ?>
-            <li><?= htmlspecialchars($erro) ?></li>
-        <?php endforeach; ?>
-    </ul>
+        <ul class="lista-erros">
+            <?php foreach ($erros as $erro): ?>
+                <li><?= htmlspecialchars($erro) ?></li>
+            <?php endforeach; ?>
+        </ul>
 
-    <p><a href="cadastro.html">Voltar ao cadastro</a></p>
+        <div class="rodape">
+            <p><a href="cadastro.html">Voltar ao cadastro</a></p>
+        </div>
+    </main>
 </body>
 </html>

@@ -71,67 +71,99 @@ foreach ($_SESSION['pedido'] ?? [] as $item) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Padaria da Vila — Área do cliente</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-    <h1>Área do cliente</h1>
-    <p>Olá, <?= htmlspecialchars($_SESSION['cliente']['nome']) ?>!</p>
+<body class="pagina-area">
+    <header class="topo topo--area">
+        <a class="logotipo" href="index.html">
+            <svg class="logo-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21V8"/>
+                <path d="M12 8c0-2 1.5-3.5 3.5-3.5C15.5 6.5 14 8 12 8Z"/>
+                <path d="M12 8C12 6 10.5 4.5 8.5 4.5 8.5 6.5 10 8 12 8Z"/>
+                <path d="M12 12c0-2 1.5-3.5 3.5-3.5C15.5 10.5 14 12 12 12Z"/>
+                <path d="M12 12C12 10 10.5 8.5 8.5 8.5 8.5 10.5 10 12 12 12Z"/>
+                <path d="M12 16c0-2 1.5-3.5 3.5-3.5C15.5 14.5 14 16 12 16Z"/>
+                <path d="M12 16c0-2-1.5-3.5-3.5-3.5C8.5 14.5 10 16 12 16Z"/>
+            </svg>
+            <span>Padaria da Vila</span>
+        </a>
+        <a class="botao botao--contorno botao--pequeno" href="logout.php">Sair</a>
+    </header>
 
-    <h2>Monte o seu pedido</h2>
+    <main class="area">
+        <section class="banner">
+            <img src="img/vitrine-padaria.jpg" alt="Mesa da padaria com pães, sonhos, bolo de fubá e café">
+            <div class="banner-texto">
+                <p class="selo">Área do cliente</p>
+                <h1>Olá, <?= htmlspecialchars($_SESSION['cliente']['nome']) ?>!</h1>
+                <p>Monte o seu pedido escolhendo os itens do cardápio. O total é calculado automaticamente.</p>
+            </div>
+        </section>
 
-    <?php if ($erro !== ''): ?>
-        <p style="color: #b00020;"><?= htmlspecialchars($erro) ?></p>
-    <?php endif; ?>
+        <div class="area-grade">
+            <section class="painel">
+                <h2>Monte o seu pedido</h2>
+                <p class="subtitulo">Escolha um produto e a quantidade desejada.</p>
 
-    <form action="area.php" method="post">
-        <p>
-            <label for="produto">Produto:</label><br>
-            <select id="produto" name="produto" required>
-                <?php foreach ($cardapio as $chave => $item): ?>
-                    <option value="<?= htmlspecialchars($chave) ?>">
-                        <?= htmlspecialchars($item['nome']) ?> — R$ <?= number_format($item['preco'], 2, ',', '.') ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </p>
-        <p>
-            <label for="quantidade">Quantidade:</label><br>
-            <input type="number" id="quantidade" name="quantidade" min="1" max="50" value="1" required>
-        </p>
-        <button type="submit">Adicionar ao pedido</button>
-    </form>
+                <?php if ($erro !== ''): ?>
+                    <p class="mensagem-erro"><?= htmlspecialchars($erro) ?></p>
+                <?php endif; ?>
 
-    <h2>Meu pedido</h2>
+                <form action="area.php" method="post">
+                    <p>
+                        <label for="produto">Produto:</label>
+                        <select id="produto" name="produto" required>
+                            <?php foreach ($cardapio as $chave => $item): ?>
+                                <option value="<?= htmlspecialchars($chave) ?>">
+                                    <?= htmlspecialchars($item['nome']) ?> — R$ <?= number_format($item['preco'], 2, ',', '.') ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="quantidade">Quantidade:</label>
+                        <input type="number" id="quantidade" name="quantidade" min="1" max="50" value="1" required>
+                    </p>
+                    <button type="submit">Adicionar ao pedido</button>
+                </form>
+            </section>
 
-    <?php if ($linhas === []): ?>
-        <p>Nenhum item ainda.</p>
-    <?php else: ?>
-        <table border="1">
-            <tr>
-                <th>Item</th>
-                <th>Quantidade</th>
-                <th>Preço unitário</th>
-                <th>Subtotal</th>
-            </tr>
-            <?php foreach ($linhas as $linha): ?>
-                <tr>
-                    <td><?= htmlspecialchars($linha['nome']) ?></td>
-                    <td><?= $linha['quantidade'] ?></td>
-                    <td>R$ <?= number_format($linha['preco'], 2, ',', '.') ?></td>
-                    <td>R$ <?= number_format($linha['subtotal'], 2, ',', '.') ?></td>
-                </tr>
-            <?php endforeach; ?>
-            <tr>
-                <th colspan="3">Total</th>
-                <th>R$ <?= number_format($total, 2, ',', '.') ?></th>
-            </tr>
-        </table>
+            <section class="painel">
+                <h2>Meu pedido</h2>
 
-        <form action="area.php" method="post">
-            <input type="hidden" name="acao" value="limpar">
-            <button type="submit">Limpar pedido</button>
-        </form>
-    <?php endif; ?>
+                <?php if ($linhas === []): ?>
+                    <p class="vazio">Nenhum item ainda.</p>
+                <?php else: ?>
+                    <div class="tabela-wrap">
+                        <table>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantidade</th>
+                                <th>Preço unitário</th>
+                                <th>Subtotal</th>
+                            </tr>
+                            <?php foreach ($linhas as $linha): ?>
+                                <tr>
+                                    <td><?= htmlspecialchars($linha['nome']) ?></td>
+                                    <td><?= $linha['quantidade'] ?></td>
+                                    <td>R$ <?= number_format($linha['preco'], 2, ',', '.') ?></td>
+                                    <td>R$ <?= number_format($linha['subtotal'], 2, ',', '.') ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                            <tr>
+                                <th colspan="3">Total</th>
+                                <th>R$ <?= number_format($total, 2, ',', '.') ?></th>
+                            </tr>
+                        </table>
+                    </div>
 
-    <p><a href="logout.php">Sair</a></p>
+                    <form class="form-limpar" action="area.php" method="post">
+                        <input type="hidden" name="acao" value="limpar">
+                        <button type="submit">Limpar pedido</button>
+                    </form>
+                <?php endif; ?>
+            </section>
+        </div>
+    </main>
 </body>
 </html>

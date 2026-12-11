@@ -4,14 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Padaria da Vila — Acesse sua conta</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-    <h1>Padaria da Vila</h1>
-    <p>Pão quentinho toda hora! Para montar o seu pedido, acesse a sua área de cliente.</p>
-    <p>
-        <a href="cadastro.html">Cadastre-se</a>
-        ou
-        <a href="login.html">faça login</a>
-    </p>
+<body class="pagina-inicio">
+    <header class="topo">
+        <a class="logotipo" href="index.html">
+            <svg class="logo-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21V8"/>
+                <path d="M12 8c0-2 1.5-3.5 3.5-3.5C15.5 6.5 14 8 12 8Z"/>
+                <path d="M12 8C12 6 10.5 4.5 8.5 4.5 8.5 6.5 10 8 12 8Z"/>
+                <path d="M12 12c0-2 1.5-3.5 3.5-3.5C15.5 10.5 14 12 12 12Z"/>
+                <path d="M12 12C12 10 10.5 8.5 8.5 8.5 8.5 10.5 10 12 12 12Z"/>
+                <path d="M12 16c0-2 1.5-3.5 3.5-3.5C15.5 14.5 14 16 12 16Z"/>
+                <path d="M12 16c0-2-1.5-3.5-3.5-3.5C8.5 14.5 10 16 12 16Z"/>
+            </svg>
+            <span>Padaria da Vila</span>
+        </a>
+        <nav class="topo-nav" aria-label="Acesso à conta">
+            <a href="login.html">Entrar</a>
+            <a class="botao botao--claro botao--pequeno" href="cadastro.html">Criar conta</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img class="hero-fundo" src="img/hero-padaria.jpg" alt="Balcão da Padaria da Vila com pães frescos e iluminação acolhedora">
+            <div class="hero-conteudo">
+                <p class="selo">Feito na hora · Desde 1998</p>
+                <h1>Pão quentinho<br><em>toda hora!</em></h1>
+                <p class="hero-texto">Para montar o seu pedido, acesse a sua área de cliente. Tem pão saindo do forno, bolo caseiro e café coado esperando por você.</p>
+                <div class="acoes">
+                    <a class="botao" href="cadastro.html">Cadastre-se</a>
+                    <span class="ou">ou</span>
+                    <a class="botao botao--claro" href="login.html">faça login</a>
+                </div>
+                <ul class="destaques">
+                    <li>Pães artesanais</li>
+                    <li>Bolos caseiros</li>
+                    <li>Café coado</li>
+                    <li>Chá</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="vitrine" aria-labelledby="vitrine-titulo">
+            <div class="vitrine-cabecalho">
+                <p class="marca">Feito na casa</p>
+                <h2 id="vitrine-titulo">Do forno para a sua mesa</h2>
+                <p>Receitas caseiras, ingredientes simples e aquele cheirinho que abraça a vizinhança.</p>
+            </div>
+            <div class="cardapio">
+                <figure class="item-cardapio">
+                    <img src="img/produto-pao.jpg" alt="Pães franceses frescos e dourados">
+                    <figcaption>
+                        <strong>Pão francês</strong>
+                        <span>R$ 0,75 a unidade</span>
+                    </figcaption>
+                </figure>
+                <figure class="item-cardapio">
+                    <img src="img/produto-pao.jpg" alt="Pães franceses frescos e dourados">
+                    <figcaption>
+                        <strong>Chá</strong>
+                        <span>R$ 2,00 a xícara</span>
+                    </figcaption>
+                </figure><figure class="item-cardapio">
+                    <img src="img/produto-pao.jpg" alt="Pães franceses frescos e dourados">
+                    <figcaption>
+                        <strong>Pão de batata</strong>
+                        <span>R$ 1,00 a unidade</span>
+                    </figcaption>
+                </figure>
+                <figure class="item-cardapio">
+                    <img src="img/produto-sonho.jpg" alt="Sonho recheado com creme e açúcar">
+                    <figcaption>
+                        <strong>Sonho</strong>
+                        <span>R$ 3,00 a unidade</span>
+                    </figcaption>
+                </figure>
+                <figure class="item-cardapio">
+                    <img src="img/produto-bolo.jpg" alt="Fatia de bolo de fubá caseiro">
+                    <figcaption>
+                        <strong>Bolo de fubá</strong>
+                        <span>R$ 4,00 a fatia</span>
+                    </figcaption>
+                </figure>
+                <figure class="item-cardapio">
+                    <img src="img/produto-cafe.jpg" alt="Xícara de café coado">
+                    <figcaption>
+                        <strong>Café coado</strong>
+                        <span>R$ 3,50 a xícara</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="creditos">
+        <p>Padaria da Vila · Exercício de PHP · <a href="creditos.html">Créditos das imagens</a></p>
+    </footer>
 </body>
 </html>

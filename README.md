@@ -121,21 +121,23 @@ php -S localhost:8000
 | <http://localhost:8000/Aula19/login/index.html> | mini sistema de cadastro e login (hash de senha + sessão) |
 | <http://localhost:8000/Aula19/hotel/index.html> | atividade: cadastro e login de hóspede, com reservas |
 
-> 💡 Em `hotel/` e `padaria/`, os cadastros ficam no arquivo `usuarios.php` da própria pasta
-> (criado automaticamente e ignorado pelo Git); para testar sem se cadastrar, use o usuário de
-> teste indicado na página de login. O `login/` da Aula 19 usa um array em `dtb.php`, com o usuário
-> `wagner` / `123456`.
+> 💡 Em `hotel/`, os cadastros ficam no arquivo `usuarios.php` da própria pasta (criado
+> automaticamente e ignorado pelo Git); para testar sem se cadastrar, use o usuário de teste
+> indicado na página de login. O `login/` da Aula 19 usa um array em `dtb.php`, com o usuário
+> `wagner` / `123456`. Já a `padaria/` (Aula 20) usa **MySQL + PDO** para os clientes.
 
 **PDO + MySQL (Aula 20):**
 
-O projeto `produtos` (CRUD + busca + edição + exclusão) usa **MySQL + `pdo_mysql`** com
-`conexao.php`. Crie `loja_pdo`.`produtos`, configure `DB_USER` / `DB_PASS`, e veja
+Os projetos `produtos` (CRUD + busca + edição + exclusão) e `padaria` (cadastro/login com PDO)
+usam **MySQL + `pdo_mysql`** com `conexao.php`. Crie os bancos `loja_pdo` e `padaria` com os
+respectivos `schema.sql`, configure `DB_USER` / `DB_PASS`, e veja
 [`Aula20/recap-aula-20.md`](Aula20/recap-aula-20.md). Servidor na **raiz do repositório**
 (`php -S localhost:8000`) e acesse:
 
 | URL | O que você encontra |
 |---|---|
-| <http://localhost:8000/Aula20/padaria/index.html> | atividade: cadastro e login de cliente + pedido (não usa banco) |
+| <http://localhost:8000/Aula20/produtos/index.php> | projeto dos slides: CRUD de produtos com PDO, busca, edição e exclusão |
+| <http://localhost:8000/Aula20/padaria/index.html> | atividade: cadastro e login de cliente (PDO) + pedido em sessão |
 
 **Desafio da semana da Aula 20:** [`Aula20/Desafio.md`](Aula20/Desafio.md).
 
@@ -260,16 +262,29 @@ turma-34/
     ├── PHP_PDO_20_slides.pptx   # slides da aula (20 slides): PDO + CRUD
     ├── recap-aula-20.md      # PDO: conexão segura, prepared statements, CRUD, projeto web + links
     ├── Desafio.md            # desafio da semana: projeto `produtos` com PDO + MySQL
-    └── padaria/              # atividade: login + pedido em sessão (não usa banco)
+    ├── produtos/             # projeto dos slides: CRUD completo com PDO
+    │   ├── conexao.php       # conexão PDO compartilhada
+    │   ├── schema.sql        # banco loja_pdo + tabela produtos + dados de teste
+    │   ├── validar.php       # validação, CSRF e escape de saída
+    │   ├── index.php         # listagem + busca por nome (LIKE)
+    │   ├── novo.php          # formulário de cadastro
+    │   ├── salvar.php        # validação + INSERT
+    │   ├── editar.php        # busca por id + formulário preenchido
+    │   ├── atualizar.php     # validação + UPDATE
+    │   ├── excluir.php       # POST + DELETE
+    │   └── estilo.css        # interface do CRUD
+    └── padaria/              # atividade: login + pedido em sessão, clientes no MySQL
         ├── index.html        # página inicial
         ├── cadastro.html     # formulário de cadastro
-        ├── cadastro.php      # validação + password_hash() + salva em usuarios.php
+        ├── cadastro.php      # validação + password_hash() + INSERT via PDO
         ├── login.html        # formulário de login
         ├── login.php         # password_verify() + session_regenerate_id()
         ├── area.php          # página restrita: pedido no cardápio
         ├── logout.php        # encerra a sessão
         ├── comum.php         # sessão segura + funções de apoio
-        └── dtb.php           # "banco" provisório: usuários em usuarios.php (gerado pelo cadastro)
+        ├── conexao.php       # conexão PDO com o banco `padaria`
+        ├── schema.sql        # banco padaria + tabela clientes + usuários de teste
+        └── dtb.php           # funções de clientes usando PDO
 ```
 
 A organização segue o padrão **`Aula<n>/`**, e dentro de cada pasta:

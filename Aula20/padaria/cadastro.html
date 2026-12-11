@@ -4,26 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Padaria da Vila — Cadastro</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-    <h1>Cadastro de cliente</h1>
+<body class="pagina-acesso">
+    <main class="acesso">
+        <aside class="acesso-imagem">
+            <img src="img/vitrine-padaria.jpg" alt="Mesa da padaria com pães, bolos e café fresquinhos">
+            <div class="acesso-imagem-texto">
+                <p class="selo">Venha para a Vila</p>
+                <blockquote>“Cada receita é feita devagar, como antigamente.”</blockquote>
+            </div>
+        </aside>
 
-    <form action="cadastro.php" method="post">
-        <p>
-            <label for="nome">Nome:</label><br>
-            <input type="text" id="nome" name="nome" required>
-        </p>
-        <p>
-            <label for="email">E-mail:</label><br>
-            <input type="email" id="email" name="email" required>
-        </p>
-        <p>
-            <label for="senha">Senha (pelo menos 6 caracteres):</label><br>
-            <input type="password" id="senha" name="senha" minlength="6" required>
-        </p>
-        <button type="submit">Cadastrar</button>
-    </form>
+        <section class="acesso-form">
+            <a class="voltar" href="index.html">← Voltar ao início</a>
+            <p class="marca">Área do cliente</p>
+            <h1>Cadastro de cliente</h1>
+            <p class="subtitulo">Crie sua conta para encomendar pães, bolos e café fresquinhos.</p>
 
-    <p><a href="index.html">Voltar ao início</a></p>
+            <form action="cadastro.php" method="post">
+                <p>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </p>
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </p>
+                <p>
+                    <label for="senha">Senha (pelo menos 6 caracteres):</label>
+                    <input type="password" id="senha" name="senha" minlength="6" required>
+                </p>
+                <button type="submit">Cadastrar</button>
+            </form>
+        </section>
+    </main>
 </body>
 </html>

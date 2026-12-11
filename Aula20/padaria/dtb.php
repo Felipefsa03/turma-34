@@ -1,50 +1,53 @@
 <?php
-// dtb.php — o "banco de dados" do exercício.
+// dtb.php — acesso aos clientes no MySQL usando PDO (Aula 20).
 //
-// Os clientes ficam no arquivo usuarios.php, criado na primeira vez que alguém se cadastra.
-// Esse arquivo devolve um array quando é incluído, então não pode ser lido pelo navegador.
-// Em um projeto real, esses dados estariam em um banco de dados consultado com PDO.
+// As funções mantêm os nomes usados pelo cadastro e pelo login, mas agora
+// consultam a tabela `clientes` com prepared statements em vez de ler e
+// escrever o arquivo usuarios.php.
 
-$arquivoDeClientes = __DIR__ . '/usuarios.php';
+require_once __DIR__ . '/conexao.php';
 
-// Cliente de teste: é o único usuário enquanto nenhum cadastro foi feito.
-$clienteDeTeste = [
-    'nome'  => 'Bruno Nunes',
-    'email' => 'bruno@padaria.com',
-    'senha' => password_hash('123456', PASSWORD_DEFAULT),
-];
-
-// Devolve todos os clientes: os salvos no arquivo ou, se o arquivo ainda não existe, só o de teste.
-function buscarClientes(string $arquivo, array $clienteDeTeste): array
+// Devolve todos os clientes cadastrados, em ordem de ID.
+function buscarClientes(PDO $pdo): array
 {
-    if (!file_exists($arquivo)) {
-        return [$clienteDeTeste];
-    }
+    $stmt = $pdo->query('SELECT id, nome, email, senha FROM clientes ORDER BY id');
 
-    $clientes = include $arquivo;
-
-    return is_array($clientes) ? $clientes : [$clienteDeTeste];
+    return $stmt->fetchAll();
 }
 
 // Procura um cliente pelo e-mail. Devolve null quando não encontra.
-function buscarClientePorEmail(array $clientes, string $email): ?array
+function buscarClientePorEmail(PDO $pdo, string $email): ?array
 {
-    foreach ($clientes as $cliente) {
-        if ($cliente['email'] === $email) {
-            return $cliente;
-        }
-    }
+    $stmt = $pdo->prepare(
+        'SELECT id, nome, email, senha FROM clientes WHERE email = :email LIMIT 1'
+    );
+    $stmt->execute(['email' => $email]);
 
-    return null;
+    $cliente = $stmt->fetch();
+
+    return $cliente === false ? null : $cliente;
 }
 
-// Acrescenta um cliente à lista e salva a lista no arquivo. Devolve false se não conseguir salvar.
-function salvarCliente(string $arquivo, array $clientes, array $novo): bool
+// Insere um novo cliente. Devolve false se o banco recusar o cadastro.
+function salvarCliente(PDO $pdo, array $novo): bool
 {
-    $clientes[] = $novo;
+    $stmt = $pdo->prepare(
+        'INSERT INTO clientes (nome, email, senha) VALUES (:nome, :email, :senha)'
+    );
 
-    // Conteúdo do arquivo: "<?php return [ ... ];"
-    $conteudo = '<?php return ' . var_export($clientes, true) . ';' . PHP_EOL;
+    try {
+        $stmt->execute([
+            'nome'  => $novo['nome'],
+            'email' => $novo['email'],
+            'senha' => $novo['senha'],
+        ]);
 
-    return file_put_contents($arquivo, $conteudo, LOCK_EX) !== false;
+        return true;
+    } catch (PDOException $e) {
+        // O e-mail tem índice UNIQUE; uma corrida entre dois cadastros pode
+        // chegar aqui mesmo depois da verificação feita pelo cadastro.php.
+        error_log('PDO ao salvar cliente: ' . $e->getMessage());
+
+        return false;
+    }
 }
