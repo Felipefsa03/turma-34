@@ -30,12 +30,19 @@ http_response_code(401);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Lumiar — Login</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <h1>Não foi possível entrar</h1>
+    <main class="cartao">
+        <p class="marca">Hotel Lumiar</p>
+        <h1>Não foi possível entrar</h1>
+        <div class="divisor"><span></span></div>
 
-    <p><?= htmlspecialchars($erro) ?></p>
+        <p class="mensagem-erro"><?= htmlspecialchars($erro) ?></p>
 
-    <p><a href="login.html">Tentar novamente</a> · <a href="cadastro.html">Cadastre-se</a></p>
+        <div class="rodape">
+            <p><a href="login.html">Tentar novamente</a> · <a href="cadastro.html">Cadastre-se</a></p>
+        </div>
+    </main>
 </body>
 </html>

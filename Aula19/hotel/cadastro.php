@@ -49,16 +49,23 @@ http_response_code(400);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Lumiar — Cadastro</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <h1>Cadastro não realizado</h1>
+    <main class="cartao">
+        <p class="marca">Hotel Lumiar</p>
+        <h1>Cadastro não realizado</h1>
+        <div class="divisor"><span></span></div>
 
-    <ul>
-        <?php foreach ($erros as $erro): ?>
-            <li><?= htmlspecialchars($erro) ?></li>
-        <?php endforeach; ?>
-    </ul>
+        <ul class="lista-erros">
+            <?php foreach ($erros as $erro): ?>
+                <li><?= htmlspecialchars($erro) ?></li>
+            <?php endforeach; ?>
+        </ul>
 
-    <p><a href="cadastro.html">Voltar ao cadastro</a></p>
+        <div class="rodape">
+            <p><a href="cadastro.html">Voltar ao cadastro</a></p>
+        </div>
+    </main>
 </body>
 </html>

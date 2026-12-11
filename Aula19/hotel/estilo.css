@@ -1,0 +1,448 @@
+/* =========================================================
+   Hotel Lumiar — folha de estilos compartilhada
+   Paleta: verde serra, dourado e creme
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+    --verde-900: #0f2a22;
+    --verde-800: #17372b;
+    --verde-700: #24503f;
+    --dourado: #c9a86a;
+    --dourado-claro: #e6cf9c;
+    --dourado-escuro: #a98643;
+    --creme: #f7f2e8;
+    --papel: #fffdf8;
+    --texto: #2f332f;
+    --suave: #6d6a61;
+    --linha: #e7dfd0;
+    --erro: #a3231f;
+    --sombra: 0 30px 70px -28px rgba(4, 20, 15, 0.65);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+    display: grid;
+    place-items: center;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 18% 18%, rgba(201, 168, 106, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(70, 130, 104, 0.35), transparent 48%),
+        linear-gradient(155deg, var(--verde-900), var(--verde-800) 52%, #1d4638);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: rgba(201, 168, 106, 0.35);
+}
+
+/* ---------- Cartão principal ---------- */
+
+.cartao {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(1.8rem, 5vw, 3rem);
+    background: var(--papel);
+    border: 1px solid rgba(201, 168, 106, 0.45);
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+    animation: entrar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cartao::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    border-radius: 24px 24px 0 0;
+    background: linear-gradient(90deg, var(--dourado-escuro), var(--dourado-claro), var(--dourado-escuro));
+}
+
+.cartao--largo {
+    max-width: 780px;
+}
+
+.hero {
+    max-width: 620px;
+    text-align: center;
+}
+
+/* ---------- Tipografia ---------- */
+
+.marca {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--dourado-escuro);
+}
+
+h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2rem, 5.5vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--verde-800);
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+}
+
+h2 {
+    margin: 2.2rem 0 0.5rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--verde-700);
+}
+
+p {
+    margin: 0.85rem 0;
+    line-height: 1.65;
+    color: var(--suave);
+}
+
+.hero p {
+    font-size: 1.02rem;
+}
+
+.saudacao {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--verde-700);
+}
+
+/* Divisor ornamental */
+.divisor {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 1.1rem 0 0.25rem;
+    color: var(--dourado);
+}
+
+.divisor::before,
+.divisor::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 106, 0.8), transparent);
+}
+
+.divisor span {
+    width: 7px;
+    height: 7px;
+    background: var(--dourado);
+    transform: rotate(45deg);
+}
+
+/* ---------- Formulários ---------- */
+
+form {
+    display: grid;
+    gap: 1.05rem;
+    margin-top: 1.6rem;
+}
+
+form p {
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+}
+
+label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7d7464;
+}
+
+input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.95rem;
+    font: inherit;
+    color: var(--texto);
+    background: #fbf7ef;
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input::placeholder {
+    color: #a9a294;
+}
+
+input:hover {
+    border-color: #d3c6ad;
+}
+
+input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.22);
+}
+
+input[type="date"],
+input[type="number"] {
+    font-variant-numeric: tabular-nums;
+}
+
+form button {
+    width: 100%;
+    margin-top: 0.35rem;
+}
+
+/* ---------- Botões ---------- */
+
+button,
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.85rem 1.5rem;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #22301f;
+    text-decoration: none;
+    text-align: center;
+    background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
+    border: 1px solid rgba(169, 134, 67, 0.5);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 14px 28px -14px rgba(169, 134, 67, 0.95);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button:hover,
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 20px 34px -16px rgba(169, 134, 67, 1);
+}
+
+button:active,
+.botao:active {
+    transform: translateY(0);
+}
+
+.botao--secundario {
+    color: var(--verde-800);
+    background: transparent;
+    border-color: rgba(23, 55, 43, 0.35);
+    box-shadow: none;
+}
+
+.botao--secundario:hover {
+    background: rgba(23, 55, 43, 0.06);
+    box-shadow: none;
+}
+
+button:focus-visible,
+.botao:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--dourado-escuro);
+    outline-offset: 3px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem 1rem;
+    margin-top: 1.75rem;
+}
+
+.ou {
+    font-size: 0.9rem;
+    color: var(--suave);
+}
+
+/* ---------- Links ---------- */
+
+a {
+    color: var(--verde-700);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+a:not(.botao):hover {
+    color: var(--dourado-escuro);
+    border-bottom-color: currentColor;
+}
+
+/* ---------- Rodapé do cartão ---------- */
+
+.rodape {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--linha);
+}
+
+.rodape p {
+    margin: 0.45rem 0;
+    font-size: 0.9rem;
+}
+
+.dica small {
+    font-size: 0.8rem;
+    color: var(--suave);
+}
+
+code {
+    padding: 0.15em 0.45em;
+    font-size: 0.85em;
+    color: #7a5a26;
+    background: #f2ead9;
+    border-radius: 6px;
+}
+
+/* ---------- Mensagens de erro ---------- */
+
+.mensagem-erro {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    color: var(--erro);
+    background: #fdf0ee;
+    border: 1px solid #f3cfca;
+    border-left: 4px solid var(--erro);
+    border-radius: 10px;
+}
+
+.lista-erros {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1rem 1rem 2.4rem;
+    color: var(--erro);
+    background: #fdf0ee;
+    border: 1px solid #f3cfca;
+    border-left: 4px solid var(--erro);
+    border-radius: 10px;
+}
+
+.lista-erros li {
+    margin: 0.35rem 0;
+    line-height: 1.5;
+}
+
+/* ---------- Tabela de reservas ---------- */
+
+.tabela-wrap {
+    margin-top: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0;
+    font-size: 0.94rem;
+}
+
+th {
+    padding: 0.8rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-align: left;
+    text-transform: uppercase;
+    color: #7d7464;
+    background: #f7f1e4;
+    border-bottom: 1px solid var(--linha);
+}
+
+td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #efe8da;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: #fbf7ee;
+}
+
+table td:last-child {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* ---------- Telas pequenas ---------- */
+
+@media (max-width: 420px) {
+    body {
+        padding: 1rem;
+    }
+
+    .cartao {
+        border-radius: 18px;
+        padding: 1.6rem 1.35rem;
+    }
+
+    .cartao::before {
+        border-radius: 18px 18px 0 0;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+
+    .acoes .botao {
+        width: 100%;
+    }
+
+    .ou {
+        line-height: 1;
+    }
+}

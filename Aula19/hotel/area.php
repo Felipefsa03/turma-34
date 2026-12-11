@@ -58,54 +58,63 @@ $reservas = $_SESSION['reservas'] ?? [];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Lumiar — Área do hóspede</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <h1>Área do hóspede</h1>
-    <p>Olá, <?= htmlspecialchars($_SESSION['hospede']['nome']) ?>!</p>
+    <main class="cartao cartao--largo">
+        <p class="marca">Hotel Lumiar</p>
+        <h1>Área do hóspede</h1>
+        <p class="saudacao">Olá, <?= htmlspecialchars($_SESSION['hospede']['nome']) ?>!</p>
+        <div class="divisor"><span></span></div>
 
-    <h2>Nova reserva</h2>
+        <h2>Nova reserva</h2>
 
-    <?php if ($erro !== ''): ?>
-        <p style="color: #b00020;"><?= htmlspecialchars($erro) ?></p>
-    <?php endif; ?>
+        <?php if ($erro !== ''): ?>
+            <p class="mensagem-erro"><?= htmlspecialchars($erro) ?></p>
+        <?php endif; ?>
 
-    <form action="area.php" method="post">
-        <p>
-            <label for="entrada">Entrada:</label><br>
-            <input type="date" id="entrada" name="entrada" required>
-        </p>
-        <p>
-            <label for="saida">Saída:</label><br>
-            <input type="date" id="saida" name="saida" required>
-        </p>
-        <p>
-            <label for="pessoas">Hóspedes:</label><br>
-            <input type="number" id="pessoas" name="pessoas" min="1" max="6" required>
-        </p>
-        <button type="submit">Solicitar reserva</button>
-    </form>
+        <form action="area.php" method="post">
+            <p>
+                <label for="entrada">Entrada:</label>
+                <input type="date" id="entrada" name="entrada" required>
+            </p>
+            <p>
+                <label for="saida">Saída:</label>
+                <input type="date" id="saida" name="saida" required>
+            </p>
+            <p>
+                <label for="pessoas">Hóspedes:</label>
+                <input type="number" id="pessoas" name="pessoas" min="1" max="6" required>
+            </p>
+            <button type="submit">Solicitar reserva</button>
+        </form>
 
-    <h2>Minhas reservas</h2>
+        <h2>Minhas reservas</h2>
 
-    <?php if ($reservas === []): ?>
-        <p>Nenhuma reserva ainda.</p>
-    <?php else: ?>
-        <table border="1">
-            <tr>
-                <th>Entrada</th>
-                <th>Saída</th>
-                <th>Hóspedes</th>
-            </tr>
-            <?php foreach ($reservas as $reserva): ?>
-                <tr>
-                    <td><?= htmlspecialchars($reserva['entrada']) ?></td>
-                    <td><?= htmlspecialchars($reserva['saida']) ?></td>
-                    <td><?= $reserva['pessoas'] ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </table>
-    <?php endif; ?>
+        <?php if ($reservas === []): ?>
+            <p>Nenhuma reserva ainda.</p>
+        <?php else: ?>
+            <div class="tabela-wrap">
+                <table>
+                    <tr>
+                        <th>Entrada</th>
+                        <th>Saída</th>
+                        <th>Hóspedes</th>
+                    </tr>
+                    <?php foreach ($reservas as $reserva): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($reserva['entrada']) ?></td>
+                            <td><?= htmlspecialchars($reserva['saida']) ?></td>
+                            <td><?= $reserva['pessoas'] ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </table>
+            </div>
+        <?php endif; ?>
 
-    <p><a href="logout.php">Sair</a></p>
+        <div class="rodape">
+            <p><a href="logout.php">Sair</a></p>
+        </div>
+    </main>
 </body>
 </html>

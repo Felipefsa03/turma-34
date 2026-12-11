@@ -4,26 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Lumiar — Cadastro</title>
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <h1>Cadastro de hóspede</h1>
+    <main class="cartao">
+        <p class="marca">Hotel Lumiar</p>
+        <h1>Cadastro de hóspede</h1>
+        <div class="divisor"><span></span></div>
 
-    <form action="cadastro.php" method="post">
-        <p>
-            <label for="nome">Nome completo:</label><br>
-            <input type="text" id="nome" name="nome" required>
-        </p>
-        <p>
-            <label for="email">E-mail:</label><br>
-            <input type="email" id="email" name="email" required>
-        </p>
-        <p>
-            <label for="senha">Senha (pelo menos 6 caracteres):</label><br>
-            <input type="password" id="senha" name="senha" minlength="6" required>
-        </p>
-        <button type="submit">Cadastrar</button>
-    </form>
+        <form action="cadastro.php" method="post">
+            <p>
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required>
+            </p>
+            <p>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+            </p>
+            <p>
+                <label for="senha">Senha (pelo menos 6 caracteres):</label>
+                <input type="password" id="senha" name="senha" minlength="6" required>
+            </p>
+            <button type="submit">Cadastrar</button>
+        </form>
 
-    <p><a href="index.html">Voltar ao início</a></p>
+        <div class="rodape">
+            <p><a href="index.html">Voltar ao início</a></p>
+        </div>
+    </main>
 </body>
 </html>
